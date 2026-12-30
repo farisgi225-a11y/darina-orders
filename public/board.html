@@ -239,7 +239,7 @@ function draw(stats){const today=ALL.filter(o=>o.status!=='rejected');
  ${o.status==='onway'?`<button class="act accept" onclick="set(${o.id},'delivered')">تم التوصيل</button>`:''}
  </div>
  <div class="tools"><a href="tel:${o.phone}">اتصال بالعميل</a>
- <a target="_blank" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'971')}?text=${encodeURIComponent('أهلًا '+o.customer+'، معك مطعم دارينا بخصوص طلبك '+o.code)}">واتساب</a><a target="_blank" href="${(o.address.match(/https:\/\/[^\s]+/)||['https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.address)])[0]}">العنوان على الخريطة</a>
+ <a target="_blank" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'971')}?text=${encodeURIComponent('أهلًا '+o.customer+'، معك مطعم دارينا بخصوص طلبك '+o.code)}">واتساب</a><a target="_blank" href="${(o.address.match(/https:\/\/[^\s]+/)||['https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.address)])[0].replace('maps.google.com/?q=','www.google.com/maps?q=')}">العنوان على الخريطة</a>
  <button onclick="printReceipt(${o.id})">طباعة الإيصال</button></div>
  </div>`).join('')||'<div class="empty">لا توجد طلبات هنا — الطلبات الجديدة ستظهر فور وصولها</div>';}
 
