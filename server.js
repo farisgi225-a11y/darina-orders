@@ -83,6 +83,7 @@ const server = http.createServer(async (req,res)=>{
   }
   if(url.pathname.startsWith('/api/board/')){
     if(!authed(req)) return json(res,401,{ok:false,error:'سجل دخول الأول'});
+    db.prepare("UPDATE orders SET status='delivered' WHERE status='onway' AND created_at <= datetime('now','localtime','-90 minutes')").run();
     if(url.pathname==='/api/board/orders'){
       const rows=db.prepare('SELECT * FROM orders ORDER BY id DESC LIMIT 100').all()
         .map(r=>({...r,items:JSON.parse(r.items)}));
