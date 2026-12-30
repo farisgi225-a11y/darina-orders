@@ -1135,5 +1135,23 @@ document.getElementById("langEn").addEventListener("click",function(){ if(lang!=
  document.addEventListener('click',function(){var v=document.getElementById('itemNote').value.trim();
   if(v&&notes.value.indexOf(v)===-1)notes.value=(notes.value?notes.value+' — ':'')+v;},true);})();
 </script>
+
+<script>
+(function(){var notes=document.getElementById('custNotes');if(!notes||document.getElementById('privacyNote'))return;
+ var d=document.createElement('div');d.id='privacyNote';
+ d.style.cssText='font-size:.85rem;color:#b8a888;line-height:1.7;margin-top:10px';
+ d.innerHTML='بإرسال الطلب أنت توافق على استخدام اسمك ورقمك وعنوانك لتنفيذ التوصيل فقط. '+
+ '<a href="#" onclick="alert(\'بياناتك تُستخدم لتنفيذ طلبك والتواصل معك بخصوصه فقط، ولا تُباع ولا تُشارك مع أي طرف ثالث.\');return false" style="color:#e8c877">سياسة الخصوصية</a>'+
+ '<div id="feeInfo" style="margin-top:6px"></div>';
+ notes.parentNode.parentNode.appendChild(d);
+ fetch('/api/settings').then(function(r){return r.json()}).then(function(x){var st=x.settings;
+  document.getElementById('feeInfo').textContent='رسوم التوصيل '+st.deliveryFee+' درهم'+
+  (st.minOrder?' — الحد الأدنى للطلب '+st.minOrder+' درهم':'')+' — وقت التحضير التقريبي '+st.prepMinutes+' دقيقة';}).catch(function(){});
+ // remember last order items text for reorder
+ document.addEventListener('click',function(e){
+  var lines=document.getElementById('cartLines');
+  if(lines&&lines.textContent.trim())localStorage.setItem('darina_lastOrder',lines.textContent.trim().slice(0,500));},true);
+})();
+</script>
 </body>
 </html>
