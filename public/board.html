@@ -239,7 +239,7 @@ function draw(stats){const today=ALL.filter(o=>o.status!=='rejected');
  ${o.status==='onway'?`<button class="act accept" onclick="set(${o.id},'delivered')">تم التوصيل</button>`:''}
  </div>
  <div class="tools"><a href="tel:${o.phone}">اتصال بالعميل</a>
- <a target="_blank" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'971')}?text=${encodeURIComponent('أهلًا '+o.customer+'، معك مطعم دارينا بخصوص طلبك '+o.code)}">واتساب</a><a target="_blank" href="${(o.address.match(/https:\/\/[^\s]+/)||['https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.address)])[0].replace('maps.google.com/?q=','www.google.com/maps?q=')}">العنوان على الخريطة</a>
+ <a target="_blank" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'971')}?text=${encodeURIComponent('أهلًا '+o.customer+'، معك مطعم دارينا بخصوص طلبك '+o.code)}">واتساب</a><a target="_blank" href="${mapHref(o.address)}">العنوان على الخريطة</a>
  <button onclick="printReceipt(${o.id})">طباعة الإيصال</button></div>
  </div>`).join('')||'<div class="empty">لا توجد طلبات هنا — الطلبات الجديدة ستظهر فور وصولها</div>';}
 
@@ -276,6 +276,10 @@ async function editMenuItem(name){const p=prompt('السعر الجديد لـ '
 async function rejectOrder(id){const reason=prompt('سبب الرفض (هيوصل للزبون)','الصنف خلص');if(reason===null)return;
  await fetch('/api/board/status',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
  body:JSON.stringify({id,status:'rejected',reason})});load()}
+
+function mapHref(a){var i=a.indexOf('http');if(i>=0){var u=a.slice(i).split(' ')[0];
+ return u.replace('maps.google.com/?q=','www.google.com/maps?q=')}
+ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a)}
 function setFilter(k){filter=k;draw()}
 async function set(id,status){await fetch('/api/board/status',{method:'POST',
  headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({id,status})});load();}
