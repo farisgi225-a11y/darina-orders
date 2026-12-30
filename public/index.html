@@ -339,8 +339,8 @@ footer .fine{font-size:.8rem;color:#8d7c66;margin-top:18px}
       <h2 data-t="stepsTitle">الطلب في <em>٣ خطوات</em></h2>
     </div>
     <div class="steps">
-      <div class="step"><h3 data-t="step1t">١ · اختار</h3><p data-t="step1b">تصفّح المنيو بالصور والأسعار وحط اللي يعجبك في السلة.</p></div>
-      <div class="step"><h3 data-t="step2t">٢ · أكّد بياناتك</h3><p data-t="step2b">اكتب اسمك ورقم تليفونك وعنوان التوصيل في السلة، من غير تسجيل ولا تطبيق.</p></div>
+      <div class="step"><h3 data-t="step1t">١ · اختار</h3><p data-t="step1b">تصفّح المنيو بالصور والأسعار وأضف الذي يعجبك في السلة.</p></div>
+      <div class="step"><h3 data-t="step2t">٢ · أكّد بياناتك</h3><p data-t="step2b">اكتب الاسم الكامل ورقم تليفونك وعنوان التوصيل في السلة، من غير تسجيل ولا تطبيق.</p></div>
       <div class="step"><h3 data-t="step3t">٣ · ابعت طلبك</h3><p data-t="step3b">طلبك يتبعت للمطعم بكل تفاصيله، نأهكذا ونوصّله سخن. الدفع عند الاستلام.</p></div>
     </div>
   </section>
@@ -443,10 +443,10 @@ footer .fine{font-size:.8rem;color:#8d7c66;margin-top:18px}
     <p class="form-error" id="formError" role="alert"></p>
     <div class="field">
       <label for="custName" data-t="nameLabel">الاسم</label>
-      <input id="custName" type="text" maxlength="80" placeholder="اسمك" data-ph="namePh" autocomplete="name" />
+      <input id="custName" type="text" maxlength="80" placeholder="الاسم الكامل" data-ph="namePh" autocomplete="name" />
     </div>
     <div class="field">
-      <label for="custPhone" data-t="phoneLabel">رقم التليفون</label>
+      <label for="custPhone" data-t="phoneLabel">رقم الهاتف</label>
       <input id="custPhone" type="tel" maxlength="20" placeholder="05x xxx xxxx" data-ph="phonePh" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:end" />
     </div>
     <div class="field">
@@ -455,14 +455,14 @@ footer .fine{font-size:.8rem;color:#8d7c66;margin-top:18px}
     </div>
     <div class="field">
       <label for="custNotes" data-t="notesLabel">ملاحظات (اختياري)</label>
-      <textarea id="custNotes" maxlength="200" placeholder="مثال: من غير بصل، سبايسي زيادة..." data-ph="notesPh"></textarea>
+      <textarea id="custNotes" maxlength="200" placeholder="مثال: بدون بصل، حار أكثر..." data-ph="notesPh"></textarea>
     </div>
   </div>
   <div class="drawer-foot">
     <div class="total-row"><span data-t="totalLabel">الإجمالي التقريبي</span><span class="sum" id="cartTotal">0 درهم</span></div>
     <p class="note" id="cartNote">الدفع عند الاستلام. الإجمالي لا يشمل رسوم التوصيل.</p>
     <button class="send-wa" id="sendWa" type="button" disabled data-t="sendWa">إرسال الطلب للمطعم 🛎️</button>
-    <p class="board-note" data-t="boardNote">طلبك بيتبعت من هنا مباشرة للوحة طلبات المطعم، وسيظهر لك تأكيد الاستلام أول ما يوصلها.</p>
+    <p class="board-note" data-t="boardNote">طلبك يُرسل من هنا مباشرة للوحة طلبات المطعم، وسيظهر لك تأكيد الاستلام عند وصولهلها.</p>
   </div>
 </aside>
 
@@ -502,16 +502,16 @@ var STR = {
     footerLine:'شاورما ومشاوي تركية على الفحم — دهان، رأس الخيمة · يومياً 12 ظهراً – 5 فجراً · <span dir="ltr">050 512 0777</span>',
     footerFine:"الأسعار المعروضة تجريبية للعرض، وتُحدَّث بأسعار المطعم الحقيقية عند التفعيل. الأصناف من غير سعر يُؤكَّد سعرها مع المطعم عند الطلب حسب الحجم والاختيار.",
     bottomCall:"📞 اتصال", bottomMenu:"🍢 المنيو",
-    drawerTitle:"🧺 طلبك من دارينا", nameLabel:"الاسم", namePh:"اسمك", phoneLabel:"رقم التليفون", phonePh:"05x xxx xxxx",
+    drawerTitle:"🧺 طلبك من دارينا", nameLabel:"الاسم", namePh:"الاسم الكامل", phoneLabel:"رقم الهاتف", phonePh:"05x xxx xxxx",
     addrLabel:"عنوان التوصيل", addrPh:"المنطقة / الشارع / علامة مميزة",
-    notesLabel:"ملاحظات (اختياري)", notesPh:"مثال: من غير بصل، سبايسي زيادة...",
-    totalLabel:"الإجمالي التقريبي", sendWa:"إرسال الطلب للمطعم 🛎️", boardNote:"طلبك بيتبعت من هنا مباشرة للوحة طلبات المطعم، وسيظهر لك تأكيد الاستلام أول ما يوصلها.",
+    notesLabel:"ملاحظات (اختياري)", notesPh:"مثال: بدون بصل، حار أكثر...",
+    totalLabel:"الإجمالي التقريبي", sendWa:"إرسال الطلب للمطعم 🛎️", boardNote:"طلبك يُرسل من هنا مباشرة للوحة طلبات المطعم، وسيظهر لك تأكيد الاستلام عند وصولهلها.",
     allCats:"الكل", searchPh:"ابحث عن طبق… شاورما، كباب، عرايس", noResults:"لا يوجد طبق بهذا الاسم، جرّب كلمة أخرى.",
-    stepsTitle:"الطلب في <em>٣ خطوات</em>", step1t:"١ · اختار", step1b:"تصفّح المنيو بالصور والأسعار وحط اللي يعجبك في السلة.",
-    step2t:"٢ · أكّد بياناتك", step2b:"اكتب اسمك ورقم تليفونك وعنوان التوصيل في السلة، من غير تسجيل ولا تطبيق.",
+    stepsTitle:"الطلب في <em>٣ خطوات</em>", step1t:"١ · اختار", step1b:"تصفّح المنيو بالصور والأسعار وأضف الذي يعجبك في السلة.",
+    step2t:"٢ · أكّد بياناتك", step2b:"اكتب الاسم الكامل ورقم تليفونك وعنوان التوصيل في السلة، من غير تسجيل ولا تطبيق.",
     step3t:"٣ · ابعت طلبك", step3b:"طلبك يتبعت للمطعم بكل تفاصيله، نأهكذا ونوصّله سخن. الدفع عند الاستلام.", bestTag:"⭐ الأكثر مبيعاً", discount:"خصم 10%",
     askDefault:"اسأل عن السعر", confirmPrice:"يُؤكَّد السعر مع المطعم",
-    emptyCart:'<div class="empty"><div class="big">🍢</div><p>سلتك فاضية لسه.<br />اختار من المنيو وحط اللي يعجبك هنا.</p></div>',
+    emptyCart:'<div class="empty"><div class="big">🍢</div><p>سلتك فاضية لسه.<br />اختار من المنيو وأضف الذي يعجبك هنا.</p></div>',
     totalPlus:" + أصناف بسعر يُؤكَّد",
     notePlain:"الدفع عند الاستلام. الإجمالي لا يشمل رسوم التوصيل.",
     noteUnpriced:"الإجمالي ده للأصناف المسعّرة بس، ومش شامل الأصناف اللي من غير سعر — المطعم هيأكدلك سعرها عند تأكيد الطلب حسب الحجم والاختيار. الدفع عند الاستلام، والإجمالي لا يشمل رسوم التوصيل.",
@@ -520,8 +520,8 @@ var STR = {
     waGreeting:"مرحباً دارينا، عندي استفسار",
     waHello:"مرحباً دارينا 👋", waWant:"أرغب في الطلب:", waTotal:"الإجمالي التقريبي: ",
     waTotalNote:" (للأصناف المسعّرة بس، ومش شامل الأصناف اللي من غير سعر — منتظر تأكيد سعرها منكم)",
-    waName:"الاسم: ", waPhone:"التليفون: ", waAddr:"العنوان: ", waNotes:"ملاحظات: ",
-    errName:"اكتب اسمك لأن المطعم يعرف الطلب باسم مين.", errPhone:"اكتب رقم تليفون صحيح لأن المطعم يقدر يأكد الطلب معاك.",
+    waName:"الاسم: ", waPhone:"الهاتف: ", waAddr:"العنوان: ", waNotes:"ملاحظات: ",
+    errName:"اكتب الاسم الكامل لأن المطعم يعرف الطلب باسم مين.", errPhone:"اكتب رقم تليفون صحيح لأن المطعم يقدر يأكد الطلب معاك.",
     errAddr:"اكتب عنوان التوصيل لأن الطلب يوصلك صح.",
     doneTitle:"وصل طلبك للمطعم ✅", doneBody:"المطعم استلم طلبك على لوحة الطلبات وسيتواصل معك بالهاتف. هذه تفاصيل طلبك:",
     sending:"جاري إرسال الطلب للمطعم…", sendError:"الطلب ما وصلش للمطعم، سلتك زي ما هي. اتأكد من النت ودوس إرسال تاني.", orderCode:"رقم الطلب: ",
@@ -857,7 +857,7 @@ document.getElementById("drawerClose").addEventListener("click",closeDrawer);
 overlay.addEventListener("click",closeDrawer);
 /* ---------- إرسال الطلب للوحة طلبات المطعم ----------
    صفحتين منفصلتين بلينكين منفصلين: الزبون يطلب من موقع المطعم هنا،
-   والطلب بيتبعت لأكشن placeOrder في لوحة الطلبات (lwh-tlbt-dryn)
+   والطلب يُرسل لأكشن placeOrder في لوحة الطلبات (lwh-tlbt-dryn)
    فيظهر عند المطعم فورًا. التأكيد للزبون بيظهر بس بعد ما اللوحة
    ترد برقم الطلب؛ لو الإرسال فشل السلة بتفضل زي ما هي للمحاولة تاني. */
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeDrawer(); document.getElementById("lightbox").classList.remove("open"); } });
@@ -1130,7 +1130,7 @@ document.getElementById("langEn").addEventListener("click",function(){ if(lang!=
 (function(){var notes=document.getElementById('custNotes');if(!notes||document.getElementById('itemNote'))return;
  var f=document.createElement('div');f.className='field';
  f.innerHTML='<label for="itemNote">ملاحظة على صنف معين (اختياري)</label>'+
- '<input id="itemNote" type="text" placeholder="مثال: الشاورما من غير بصل، المشاوي سبايسي">';
+ '<input id="itemNote" type="text" placeholder="مثال: الشاورما بدون بصل، المشاوي سبايسي">';
  notes.parentNode.parentNode.insertBefore(f,notes.parentNode);
  document.addEventListener('click',function(){var v=document.getElementById('itemNote').value.trim();
   if(v&&notes.value.indexOf(v)===-1)notes.value=(notes.value?notes.value+' — ':'')+v;},true);})();
