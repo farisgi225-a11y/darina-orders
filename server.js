@@ -14,7 +14,7 @@ db.exec(`CREATE TABLE IF NOT EXISTS orders(
   id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, customer TEXT, phone TEXT,
   address TEXT, note TEXT, items TEXT, total REAL, has_unpriced INTEGER,
   status TEXT DEFAULT 'new', created_at TEXT DEFAULT (datetime('now','localtime')))`);
-const sessions = new Set();
+const BOARD_TOKEN = crypto.createHash('sha256').update('darina-board:'+BOARD_PASSWORD).digest('hex');
 
 const MENU = [
   {id:1, cat:'المشاوي', name:'مشاوي تركية مشكلة', desc:'تشكيلة مشاوي على الفحم مع خبز وسلطات', price:85, img:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80'},
@@ -31,7 +31,7 @@ const DELIVERY_FEE = 7;
 
 function json(res, code, obj){ res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); }
 function body(req){ return new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=>{try{r(JSON.parse(d||'{}'))}catch{r({})}})}); }
-function authed(req){ const t=(req.headers.authorization||'').replace('Bearer ',''); return sessions.has(t); }
+function authed(req){ const t=(req.headers.authorization||'').replace('Bearer ',''); return t===BOARD_TOKEN; }
 function serve(res, file){ const p=path.join(__dirname,'public',file);
   if(!fs.existsSync(p)){res.writeHead(404);return res.end('not found');}
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}); res.end(fs.readFileSync(p)); }
@@ -78,7 +78,7 @@ const server = http.createServer(async (req,res)=>{
   if(url.pathname==='/api/board/login' && req.method==='POST'){
     const b=await body(req);
     if(b.password!==BOARD_PASSWORD) return json(res,401,{ok:false,error:'كلمة السر غلط'});
-    const t=crypto.randomBytes(24).toString('hex'); sessions.add(t);
+    const t=BOARD_TOKEN;
     return json(res,200,{ok:true,token:t});
   }
   if(url.pathname.startsWith('/api/board/')){
