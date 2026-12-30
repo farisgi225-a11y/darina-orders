@@ -149,14 +149,20 @@ border-radius:22px;font-family:'Amiri',serif;font-size:24px}
 <div class="sidefoot"><span class="dot"></span> اللوحة متصلة بالموقع<br>الطلبات الجديدة تظهر فورًا مع تنبيه صوتي<br>دهان · رأس الخيمة</div>
 </aside>
 <main>
-<div class="top"><div><h2>طلبات اليوم</h2><div class="date" id="date"></div></div>
+<div class="top"><div><h2>نظرة اليوم</h2><div class="date" id="date"></div></div>
 <div class="search"><input id="q" placeholder="ابحث برقم الطلب أو اسم العميل أو التليفون" oninput="draw()">
-<button class="iconbtn" id="soundBtn" onclick="toggleSound()">الصوت: يعمل</button>
+<button class="iconbtn" id="soundBtn" onclick="toggleSound()">الصوت شغال</button><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<button class="iconbtn" id="openBtn" onclick="toggleOpen()">نستقبل الطلبات</button>
+<label>التحضير <input id="prepIn" type="number" value="30" style="width:56px"> دقيقة</label>
+<label>التوصيل <input id="feeIn" type="number" value="7" style="width:52px"> درهم</label>
+<label>الحد الأدنى <input id="minIn" type="number" value="0" style="width:52px"></label>
+<button class="iconbtn" onclick="saveSettings()">حفظ الإعدادات</button>
+<button class="iconbtn" onclick="exportCsv()">تصدير إكسل</button></div>
 <button class="iconbtn" onclick="window.print()">طباعة</button></div></div>
 
 <div class="kpis">
 <div class="kpi red"><span>طلبات جديدة بانتظار القبول</span><b id="kNew">0</b><small>تحتاج ردًا الآن</small></div>
-<div class="kpi"><span>طلبات اليوم</span><b id="kCount">0</b><small id="kAvg">متوسط الطلب —</small></div>
+<div class="kpi"><span>نظرة اليوم</span><b id="kCount">0</b><small id="kAvg">متوسط الطلب —</small></div>
 <div class="kpi green"><span>مبيعات اليوم</span><b id="kSales">0</b><small>درهم · شامل التوصيل</small></div>
 <div class="kpi blue"><span>قيد التحضير والتوصيل</span><b id="kActive">0</b><small id="kDone">تم توصيل 0 طلب</small></div>
 </div>
@@ -179,7 +185,7 @@ async function login(){const r=await fetch('/api/board/login',{method:'POST',hea
  body:JSON.stringify({password:$('pw').value})});const d=await r.json();
  if(d.ok){token=d.token;localStorage.setItem('darinaToken',token);show()}else $('err').textContent=d.error;}
 function show(){$('login').style.display='none';$('app').style.display='grid';load();setInterval(load,5000)}
-function toggleSound(){sound=!sound;$('soundBtn').textContent='الصوت: '+(sound?'يعمل':'صامت');alarmCheck()}
+function toggleSound(){sound=!sound;$('soundBtn').textContent=sound?'الصوت شغال':'اضغط لتفعيل الصوت';alarmCheck()}
 function beep(){if(!sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)();
  [880,1174,1568].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);
  o.frequency.value=f;g.gain.value=.14;o.start(a.currentTime+i*.2);o.stop(a.currentTime+i*.2+.34)})}catch(e){}}
@@ -228,12 +234,12 @@ function draw(stats){const today=ALL.filter(o=>o.status!=='rejected');
  <ul>${o.items.map(i=>`<li><span>${i.name} <span class="mut">× ${i.qty}</span></span><span class="p">${i.price==null?'يُؤكَّد السعر':(i.price*i.qty)+' درهم'}</span></li>`).join('')}</ul>
  <div class="total"><span>الإجمالي شامل التوصيل${o.has_unpriced?'<br><span class="mut">+ أصناف يُؤكَّد سعرها مع العميل</span>':''}</span><b>${o.total} درهم</b></div>
  <div class="actions">
- ${o.status==='new'?`<button class="act accept" onclick="set(${o.id},'preparing')">قبول وبدء التحضير</button><button class="act reject" onclick="set(${o.id},'rejected')">رفض</button>`:''}
+ ${o.status==='new'?`<button class="act accept" onclick="set(${o.id},'preparing')">قبول وبدء التحضير</button><button class="act reject" onclick="rejectOrder(${o.id})">رفض</button>`:''}
  ${o.status==='preparing'?`<button class="act accept" onclick="set(${o.id},'onway')">خرج للتوصيل</button>`:''}
  ${o.status==='onway'?`<button class="act accept" onclick="set(${o.id},'delivered')">تم التوصيل</button>`:''}
  </div>
  <div class="tools"><a href="tel:${o.phone}">اتصال بالعميل</a>
- <a target="_blank" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'971')}?text=${encodeURIComponent('أهلًا '+o.customer+'، معك مطعم دارينا بخصوص طلبك '+o.code)}">واتساب</a>
+ <a target="_blank" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'971')}?text=${encodeURIComponent('أهلًا '+o.customer+'، معك مطعم دارينا بخصوص طلبك '+o.code)}">واتساب</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}">العنوان على الخريطة</a>
  <button onclick="printReceipt(${o.id})">طباعة الإيصال</button></div>
  </div>`).join('')||'<div class="empty">لا توجد طلبات هنا — الطلبات الجديدة ستظهر فور وصولها</div>';}
 
@@ -253,8 +259,25 @@ function printReceipt(id){const o=ALL.find(x=>x.id===id);if(!o)return;
  <div class="c" style="margin-top:12px">الدفع عند الاستلام<br>بالهنا والشفا</div>
  <script>window.onload=function(){window.print()}<\/script></body></html>`);
  w.document.close();}
+
+let SETTINGS={open:true};
+async function loadSettings(){try{const d=await(await fetch('/api/settings')).json();SETTINGS=d.settings;
+ $('openBtn').textContent=SETTINGS.open?'نستقبل الطلبات ✓':'مقفول — اضغط للفتح';
+ $('prepIn').value=SETTINGS.prepMinutes;$('feeIn').value=SETTINGS.deliveryFee;$('minIn').value=SETTINGS.minOrder}catch(e){}}
+async function postSettings(b){await fetch('/api/board/settings',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b)});loadSettings()}
+function toggleOpen(){postSettings({open:!SETTINGS.open})}
+function saveSettings(){postSettings({prepMinutes:+$('prepIn').value,deliveryFee:+$('feeIn').value,minOrder:+$('minIn').value});alert('اتحفظت الإعدادات')}
+async function exportCsv(){const r=await fetch('/api/board/export.csv',{headers:{Authorization:'Bearer '+token}});
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='darina-orders.csv';a.click()}
+async function editMenuItem(name){const p=prompt('السعر الجديد لـ '+name+' (سيبه فاضي لو خلص/موقوف)');if(p===null)return;
+ await fetch('/api/board/menu',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+ body:JSON.stringify({name,price:p===''?null:+p,available:p!==''})});alert('اتحدث المنيو')}
+
+async function rejectOrder(id){const reason=prompt('سبب الرفض (هيوصل للزبون)','الصنف خلص');if(reason===null)return;
+ await fetch('/api/board/status',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+ body:JSON.stringify({id,status:'rejected',reason})});load()}
 function setFilter(k){filter=k;draw()}
 async function set(id,status){await fetch('/api/board/status',{method:'POST',
  headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({id,status})});load();}
-if(token)show();
+if(token){show();loadSettings()}
 </script></body></html>
