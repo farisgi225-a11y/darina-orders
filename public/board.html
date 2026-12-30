@@ -179,16 +179,23 @@ async function login(){const r=await fetch('/api/board/login',{method:'POST',hea
  body:JSON.stringify({password:$('pw').value})});const d=await r.json();
  if(d.ok){token=d.token;localStorage.setItem('darinaToken',token);show()}else $('err').textContent=d.error;}
 function show(){$('login').style.display='none';$('app').style.display='grid';load();setInterval(load,5000)}
-function toggleSound(){sound=!sound;$('soundBtn').textContent='الصوت: '+(sound?'يعمل':'صامت')}
+function toggleSound(){sound=!sound;$('soundBtn').textContent='الصوت: '+(sound?'يعمل':'صامت');alarmCheck()}
 function beep(){if(!sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)();
  [880,1174,1568].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);
  o.frequency.value=f;g.gain.value=.14;o.start(a.currentTime+i*.2);o.stop(a.currentTime+i*.2+.34)})}catch(e){}}
+
+let alarmTimer=null;
+function alarmCheck(){const pending=ALL.some(o=>o.status==='new');
+ document.title=pending?'🔔 طلب جديد — دارينا':'لوحة طلبات دارينا';
+ if(pending&&sound&&!alarmTimer){beep();alarmTimer=setInterval(beep,4000)}
+ if((!pending||!sound)&&alarmTimer){clearInterval(alarmTimer);alarmTimer=null}}
+document.addEventListener('click',()=>{try{const a=new(window.AudioContext||window.webkitAudioContext)();a.resume()}catch(e){}},{once:true});
 async function load(){const r=await fetch('/api/board/orders',{headers:{Authorization:'Bearer '+token}});
  if(r.status===401){localStorage.removeItem('darinaToken');location.reload();return}
  const d=await r.json();ALL=d.orders;
  const fresh=ALL.filter(o=>o.status==='new'&&!known.has(o.id));
  if(!first&&fresh.length)beep(); first=false;
- ALL.forEach(o=>known.add(o.id));draw(d.stats);}
+ ALL.forEach(o=>known.add(o.id));draw(d.stats);alarmCheck();}
 function ago(ts){const s=Math.max(0,(Date.now()-new Date(ts.replace(' ','T')))/1000);
  if(s<60)return 'الآن';if(s<3600)return 'منذ '+Math.floor(s/60)+' دقيقة';
  if(s<86400)return 'منذ '+Math.floor(s/3600)+' ساعة';return ts.slice(0,16);}
