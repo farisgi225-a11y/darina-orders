@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطعم ومشاوي دارينا</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#14100d;color:#f5ead9}
+.hero{background:radial-gradient(ellipse at 50% 0%,#3a2415,#14100d 70%);text-align:center;padding:56px 16px 34px;border-bottom:3px solid #c9a227}
+.sign{font-size:64px;font-weight:900;color:#fff;text-shadow:0 0 18px #e33,0 0 42px #e33,0 0 8px #ffd76a;letter-spacing:2px}
+.sign small{display:block;font-size:20px;letter-spacing:12px;color:#ffd76a;text-shadow:0 0 12px #c9a227}
+.hero p{color:#d8c49a}.info{color:#ffd76a;font-size:14px}
+.wrap{max-width:980px;margin:auto;padding:18px}
+h2{color:#ffd76a;border-right:4px solid #c62828;padding-right:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#211a14;border:1px solid #4a3823;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:150px;object-fit:cover}
+.card .b{padding:12px}.price{color:#ffd76a;font-weight:800}
+button{background:#c62828;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.gold{background:#c9a227;color:#14100d}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#211a14;border-top:2px solid #c9a227;padding:12px;text-align:center}
+.drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9}
+.sheet{background:#211a14;max-width:520px;margin:4vh auto;padding:20px;border-radius:16px;max-height:92vh;overflow:auto}
+input,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #4a3823;background:#14100d;color:#fff}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #4a3823}
+.ok{background:#1b3a24;border:1px solid #2e7d32;padding:16px;border-radius:12px;text-align:center}
+footer{text-align:center;color:#8a7a5c;padding:30px 10px 90px}
+</style></head><body>
+<header class="hero"><div class="sign">دارينا<small>DARINA</small></div>
+<p>مطعم ومشاوي تركية — دهان، رأس الخيمة</p>
+<div class="info">يوميًا 12 ظهرًا – 5 فجرًا · 050 512 0777 · توصيل 7 درهم</div></header>
+<main class="wrap" id="menu"></main>
+<footer>مطعم ومشاوي دارينا — اطلب من الموقع وطلبك يوصل المطعم على طول</footer>
+<div class="cartbar"><button class="gold" onclick="openCart()">🛒 سلة الطلب (<span id="cnt">0</span>)</button></div>
+<div class="drawer" id="drawer"><div class="sheet">
+<h2>طلبك من دارينا</h2><div id="lines"></div>
+<div class="row"><b>الإجمالي التقريبي</b><b id="total"></b></div>
+<p id="unpriced" style="color:#ffd76a"></p>
+<input id="customer" placeholder="الاسم *"><input id="phone" placeholder="رقم التليفون *">
+<input id="address" placeholder="عنوان التوصيل *"><textarea id="note" placeholder="ملاحظات (اختياري)"></textarea>
+<button style="width:100%;font-size:17px" onclick="send()">إرسال الطلب للمطعم</button>
+<button style="width:100%;margin-top:8px;background:#444" onclick="closeCart()">رجوع للمنيو</button>
+<div id="msg" style="margin-top:12px"></div>
+</div></div>
+<script>
+let MENU=[],FEE=7,cart={};
+fetch('/api/menu').then(r=>r.json()).then(d=>{MENU=d.menu;FEE=d.deliveryFee;render()});
+function render(){const cats=[...new Set(MENU.map(m=>m.cat))];
+ document.getElementById('menu').innerHTML=cats.map(c=>`<h2>${c}</h2><div class="grid">`+
+ MENU.filter(m=>m.cat===c).map(m=>`<div class="card"><img src="${m.img}" alt="${m.name}"><div class="b">
+ <b>${m.name}</b><p style="color:#cbb894">${m.desc}</p>
+ <div class="row"><span class="price">${m.price==null?'يُؤكَّد السعر':m.price+' درهم'}</span>
+ <button onclick="add(${m.id})">أضف +</button></div></div></div>`).join('')+'</div>').join('');}
+function add(id){cart[id]=(cart[id]||0)+1;upd()}
+function upd(){document.getElementById('cnt').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){const d=document.getElementById('drawer');d.style.display='block';lines()}
+function closeCart(){document.getElementById('drawer').style.display='none'}
+function lines(){let t=FEE,un=false;
+ document.getElementById('lines').innerHTML=Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id==id);
+  if(m.price==null)un=true;else t+=m.price*q;
+  return `<div class="row"><span>${m.name} × ${q}</span><span>${m.price==null?'يُؤكَّد السعر':(m.price*q)+' درهم'}</span></div>`}).join('')
+  +`<div class="row"><span>رسوم التوصيل</span><span>${FEE} درهم</span></div>`;
+ document.getElementById('total').textContent=t.toFixed(2)+' درهم';
+ document.getElementById('unpriced').textContent=un?'الإجمالي مش شامل الأصناف اللي سعرها يُؤكَّد مع المطعم حسب الحجم والاختيار. الدفع عند الاستلام.':'';}
+async function send(){const msg=document.getElementById('msg');
+ const payload={customer:customer.value,phone:phone.value,address:address.value,note:note.value,
+  items:Object.entries(cart).map(([id,qty])=>({id:+id,qty}))};
+ const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ const d=await r.json();
+ if(d.ok){msg.innerHTML=`<div class="ok">✅ وصل طلبك للمطعم<br>رقم الطلب <b>${d.code}</b><br>الإجمالي التقريبي ${d.total} درهم${d.hasUnpriced?' + أصناف يُؤكَّد سعرها':''}<br>الدفع عند الاستلام</div>`;
+  cart={};upd();}else msg.innerHTML='⚠️ '+d.error;}
+</script></body></html>
