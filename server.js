@@ -60,6 +60,12 @@ const server = http.createServer(async (req,res)=>{
     db.prepare('UPDATE orders SET code=? WHERE id=?').run(code,info.lastInsertRowid);
     return json(res,200,{ok:true,code,total,hasUnpriced:!!hasUnpriced,deliveryFee:DELIVERY_FEE});
   }
+  if(url.pathname==='/api/track'){
+    const code=String(url.searchParams.get('code')||'');
+    const row=db.prepare('SELECT code,status,total,created_at FROM orders WHERE code=?').get(code);
+    if(!row) return json(res,404,{ok:false,error:'الطلب غير موجود'});
+    return json(res,200,{ok:true,code:row.code,status:row.status,total:row.total,created_at:row.created_at});
+  }
   if(url.pathname==='/api/board/login' && req.method==='POST'){
     const b=await body(req);
     if(b.password!==BOARD_PASSWORD) return json(res,401,{ok:false,error:'كلمة السر غلط'});
