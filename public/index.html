@@ -877,7 +877,7 @@ function renderDone(){
     +(lastOrder.code?'<p style="margin-top:8px;color:var(--gold2);font-weight:700">'+t("orderCode")+esc(lastOrder.code)+"</p>":"")
     +"<ul>"+items+'<li><span>'+t("doneTotal")+"</span><span>"+esc(lastOrder.total)+"</span></li></ul>"
     +'<p class="done-meta">'+esc(meta.join("\n"))+"</p>"
-    +'<p id="liveStatus" style="margin-top:14px;padding:14px;border:1px solid var(--line,rgba(201,164,92,.35));border-radius:14px;font-weight:800;color:var(--gold2,#e8cf96)">حالة الطلب: تم الاستلام — بانتظار قبول المطعم</p>'
+    +'<p id="liveStatus" style="margin-top:14px;padding:14px;border:1px solid var(--line,rgba(201,164,92,.35));border-radius:14px;font-weight:800;color:var(--gold2,#e8cf96)">حالة الطلب: تم استلام طلبك بنجاح — جارٍ تجهيزه</p>'
     +'<button type="button" id="confirmBtn" style="width:100%;margin-top:10px;padding:14px;border-radius:14px;border:1px solid rgba(126,226,160,.6);background:rgba(80,180,110,.14);color:#b9f2cb;font-weight:900;font-family:inherit;cursor:pointer">استلمت طلبي</button>'
     +'<div class="done-actions"><button type="button" class="primary" id="newOrderBtn">'+t("newOrder")+'</button>'
     +'<button type="button" id="editOrderBtn">'+t("editOrder")+"</button></div>";
@@ -892,7 +892,7 @@ function renderDone(){
     hideDone(); refreshCartUI(); document.getElementById("custName").focus();
   });
 
-  if(lastOrder.code){ var STT={new:"حالة الطلب: تم الاستلام — بانتظار قبول المطعم",preparing:"حالة الطلب: قيد التحضير الآن",onway:"حالة الطلب: خرج للتوصيل — في الطريق إليك",delivered:"حالة الطلب: تم التوصيل — بالهنا والشفا",rejected:"نعتذر، لم يتم قبول الطلب — تواصل مع المطعم"};
+  if(lastOrder.code){ var STT={new:"حالة الطلب: تم استلام طلبك بنجاح — جارٍ تجهيزه",preparing:"حالة الطلب: قيد التحضير الآن",onway:"حالة الطلب: خرج للتوصيل — في الطريق إليك",delivered:"حالة الطلب: تم التوصيل — بالهنا والشفا",rejected:"للاستفسار عن طلبك تواصل مع المطعم مباشرة"};
     var pollStatus=function(){ fetch('/api/track?code='+encodeURIComponent(lastOrder.code)).then(function(r){return r.json()}).then(function(d){
       var el=document.getElementById("liveStatus"); if(el&&d.ok) el.textContent=STT[d.status]||d.status;
       if(d.ok&&d.status!=="delivered"&&d.status!=="rejected") setTimeout(pollStatus,7000); }).catch(function(){ setTimeout(pollStatus,10000); }); };
