@@ -66,6 +66,15 @@ const server = http.createServer(async (req,res)=>{
     if(!row) return json(res,404,{ok:false,error:'الطلب غير موجود'});
     return json(res,200,{ok:true,code:row.code,status:row.status,total:row.total,created_at:row.created_at});
   }
+  if(url.pathname==='/api/track/confirm' && req.method==='POST'){
+    const b=await body(req); const code=String(b.code||'');
+    const row=db.prepare('SELECT status FROM orders WHERE code=?').get(code);
+    if(!row) return json(res,404,{ok:false,error:'الطلب غير موجود'});
+    if(row.status==='onway'||row.status==='preparing')
+      db.prepare("UPDATE orders SET status='delivered' WHERE code=?").run(code);
+    const now=db.prepare('SELECT status FROM orders WHERE code=?').get(code);
+    return json(res,200,{ok:true,status:now.status});
+  }
   if(url.pathname==='/api/board/login' && req.method==='POST'){
     const b=await body(req);
     if(b.password!==BOARD_PASSWORD) return json(res,401,{ok:false,error:'كلمة السر غلط'});
