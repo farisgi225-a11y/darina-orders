@@ -227,8 +227,25 @@ function draw(stats){const today=ALL.filter(o=>o.status!=='rejected');
  </div>
  <div class="tools"><a href="tel:${o.phone}">اتصال بالعميل</a>
  <a target="_blank" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'971')}?text=${encodeURIComponent('أهلًا '+o.customer+'، معك مطعم دارينا بخصوص طلبك '+o.code)}">واتساب</a>
- <button onclick="window.print()">طباعة الإيصال</button></div>
+ <button onclick="printReceipt(${o.id})">طباعة الإيصال</button></div>
  </div>`).join('')||'<div class="empty">لا توجد طلبات هنا — الطلبات الجديدة ستظهر فور وصولها</div>';}
+
+function printReceipt(id){const o=ALL.find(x=>x.id===id);if(!o)return;
+ const w=window.open('','_blank','width=420,height=640');
+ w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إيصال ${o.code}</title>
+ <style>body{font-family:Tahoma,sans-serif;width:72mm;margin:0 auto;padding:6mm 2mm;color:#000}
+ h1{text-align:center;font-size:22px;margin:0}.c{text-align:center;color:#444;font-size:12px;line-height:1.8}
+ hr{border:0;border-top:1px dashed #000;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+ td{padding:5px 0}.p{text-align:left;white-space:nowrap}.tot{font-size:17px;font-weight:bold}
+ .meta{font-size:13px;line-height:1.9}</style></head><body>
+ <h1>دارينا</h1><div class="c">مطعم ومشاوي دارينا<br>دهان، رأس الخيمة · 050 512 0777</div><hr>
+ <div class="meta"><b>طلب ${o.code}</b> · ${o.created_at}<br>العميل: ${o.customer}<br>التليفون: ${o.phone}<br>العنوان: ${o.address}${o.note?'<br>ملاحظة: '+o.note:''}</div><hr>
+ <table>${o.items.map(i=>`<tr><td>${i.name} × ${i.qty}</td><td class="p">${i.price==null?'يُؤكَّد':(i.price*i.qty)+' د.إ'}</td></tr>`).join('')}
+ <tr><td>رسوم التوصيل</td><td class="p">7 د.إ</td></tr></table><hr>
+ <table><tr class="tot"><td>الإجمالي</td><td class="p">${o.total} درهم</td></tr></table>
+ <div class="c" style="margin-top:12px">الدفع عند الاستلام<br>بالهنا والشفا</div>
+ <script>window.onload=function(){window.print()}<\/script></body></html>`);
+ w.document.close();}
 function setFilter(k){filter=k;draw()}
 async function set(id,status){await fetch('/api/board/status',{method:'POST',
  headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({id,status})});load();}
