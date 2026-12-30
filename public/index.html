@@ -878,6 +878,7 @@ function renderDone(){
     +"<ul>"+items+'<li><span>'+t("doneTotal")+"</span><span>"+esc(lastOrder.total)+"</span></li></ul>"
     +'<p class="done-meta">'+esc(meta.join("\n"))+"</p>"
     +'<p id="liveStatus" style="margin-top:14px;padding:14px;border:1px solid var(--line,rgba(201,164,92,.35));border-radius:14px;font-weight:800;color:var(--gold2,#e8cf96)">حالة الطلب: تم الاستلام — بانتظار قبول المطعم</p>'
+    +'<button type="button" id="confirmBtn" style="width:100%;margin-top:10px;padding:14px;border-radius:14px;border:1px solid rgba(126,226,160,.6);background:rgba(80,180,110,.14);color:#b9f2cb;font-weight:900;font-family:inherit;cursor:pointer">استلمت طلبي</button>'
     +'<div class="done-actions"><button type="button" class="primary" id="newOrderBtn">'+t("newOrder")+'</button>'
     +'<button type="button" id="editOrderBtn">'+t("editOrder")+"</button></div>";
   box.classList.add("show");
@@ -895,7 +896,13 @@ function renderDone(){
     var pollStatus=function(){ fetch('/api/track?code='+encodeURIComponent(lastOrder.code)).then(function(r){return r.json()}).then(function(d){
       var el=document.getElementById("liveStatus"); if(el&&d.ok) el.textContent=STT[d.status]||d.status;
       if(d.ok&&d.status!=="delivered"&&d.status!=="rejected") setTimeout(pollStatus,7000); }).catch(function(){ setTimeout(pollStatus,10000); }); };
-    pollStatus(); }
+    pollStatus();
+    var cb=document.getElementById("confirmBtn");
+    if(cb) cb.addEventListener("click",function(){ cb.disabled=true; cb.textContent="جارٍ التأكيد...";
+      fetch('/api/track/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:lastOrder.code})})
+      .then(function(r){return r.json()}).then(function(d){ var el=document.getElementById("liveStatus");
+        if(el&&d.ok) el.textContent=STT[d.status]||d.status; cb.style.display="none"; })
+      .catch(function(){ cb.disabled=false; cb.textContent="استلمت طلبي"; }); }); }
   box.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function fieldError(inputId,msgKey){
