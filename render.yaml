@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: darina-orders
+    runtime: node
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: node server.js
+    envVars:
+      - key: BOARD_PASSWORD
+        sync: false
+      - key: NODE_VERSION
+        value: "22"
