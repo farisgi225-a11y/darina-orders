@@ -1099,7 +1099,7 @@ document.getElementById("langEn").addEventListener("click",function(){ if(lang!=
   b.textContent='📍 استخدم موقعي الحالي';b.style.cssText='margin-top:8px;padding:10px 16px;border-radius:999px;border:1px solid #c9a24b;background:transparent;color:#e8c877;font-weight:700;cursor:pointer';
   b.onclick=function(){b.textContent='جاري تحديد الموقع…';
    navigator.geolocation.getCurrentPosition(function(p){
-    var link='https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude;
+    var link='https://www.google.com/maps?q='+p.coords.latitude+','+p.coords.longitude;
     addr.value=(addr.value?addr.value+' — ':'')+link;
     localStorage.setItem('darina_custAddr',addr.value);b.textContent='✓ اتحدد موقعك';},
    function(){b.textContent='تعذر تحديد الموقع، اكتب العنوان يدويًا'});};
