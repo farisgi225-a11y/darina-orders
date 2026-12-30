@@ -1,70 +1,164 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مطعم ومشاوي دارينا</title>
+<title>مطعم ومشاوي دارينا — Darina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:#14100d;color:#f5ead9}
-.hero{background:radial-gradient(ellipse at 50% 0%,#3a2415,#14100d 70%);text-align:center;padding:56px 16px 34px;border-bottom:3px solid #c9a227}
-.sign{font-size:64px;font-weight:900;color:#fff;text-shadow:0 0 18px #e33,0 0 42px #e33,0 0 8px #ffd76a;letter-spacing:2px}
-.sign small{display:block;font-size:20px;letter-spacing:12px;color:#ffd76a;text-shadow:0 0 12px #c9a227}
-.hero p{color:#d8c49a}.info{color:#ffd76a;font-size:14px}
-.wrap{max-width:980px;margin:auto;padding:18px}
-h2{color:#ffd76a;border-right:4px solid #c62828;padding-right:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{background:#211a14;border:1px solid #4a3823;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:150px;object-fit:cover}
-.card .b{padding:12px}.price{color:#ffd76a;font-weight:800}
-button{background:#c62828;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
-button.gold{background:#c9a227;color:#14100d}
-.cartbar{position:fixed;bottom:0;left:0;right:0;background:#211a14;border-top:2px solid #c9a227;padding:12px;text-align:center}
-.drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9}
-.sheet{background:#211a14;max-width:520px;margin:4vh auto;padding:20px;border-radius:16px;max-height:92vh;overflow:auto}
-input,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #4a3823;background:#14100d;color:#fff}
-.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #4a3823}
-.ok{background:#1b3a24;border:1px solid #2e7d32;padding:16px;border-radius:12px;text-align:center}
-footer{text-align:center;color:#8a7a5c;padding:30px 10px 90px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#c9a45c;--gold2:#e8cf96;--ink:#f3ead8;--mut:#b3a488;--line:rgba(201,164,92,.28);--card:rgba(255,248,235,.045)}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);min-height:100vh;padding-bottom:96px;
+background:radial-gradient(1200px 560px at 85% -10%,rgba(201,164,92,.20),transparent 60%),
+radial-gradient(900px 640px at 0% 115%,rgba(150,30,30,.16),transparent 55%),
+linear-gradient(160deg,#171310,#0d0b09 55%,#120e0a)}
+.hero{text-align:center;padding:64px 18px 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+radial-gradient(620px 260px at 50% 18%,rgba(230,60,45,.20),transparent 65%),
+radial-gradient(520px 220px at 50% 30%,rgba(232,207,150,.16),transparent 70%)}
+.hero>*{position:relative}
+.crest{width:78px;height:78px;margin:0 auto 16px;border:1px solid var(--gold);border-radius:50%;
+display:grid;place-items:center;font-family:'Amiri',serif;font-size:36px;color:var(--gold2);
+background:radial-gradient(circle at 35% 30%,rgba(232,207,150,.28),rgba(0,0,0,.4));
+box-shadow:0 0 0 6px rgba(201,164,92,.08),0 20px 44px rgba(0,0,0,.55)}
+.sign{font-family:'Amiri',serif;font-size:clamp(56px,13vw,96px);line-height:1.05;font-weight:700;color:#fff8ea;
+text-shadow:0 0 14px rgba(255,90,70,.85),0 0 38px rgba(220,40,30,.65),0 0 72px rgba(220,40,30,.4)}
+.sign small{display:block;font-family:'Tajawal';font-size:15px;font-weight:500;letter-spacing:14px;color:var(--gold2);
+text-shadow:0 0 16px rgba(201,164,92,.8);margin-top:8px;text-indent:14px}
+.tag{margin-top:20px;color:#e6d9bd;font-size:17px}
+.rule{width:200px;height:1px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.rule:after{content:"◆";position:absolute;top:-8px;right:50%;transform:translateX(50%);color:var(--gold);font-size:10px}
+.info{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.info span{border:1px solid var(--line);background:rgba(0,0,0,.32);backdrop-filter:blur(8px);
+padding:9px 18px;border-radius:999px;font-size:14px;color:#efe3c8}
+.info b{color:var(--gold2)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+padding:14px 12px;background:rgba(13,11,9,.82);backdrop-filter:blur(16px);border-block:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:9px 20px;border-radius:999px;
+border:1px solid transparent;transition:.2s}
+nav a:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.1)}
+.wrap{max-width:1020px;margin:auto;padding:10px 20px 30px}
+h2{font-family:'Amiri',serif;font-size:36px;color:var(--gold2);margin:40px 0 6px;display:flex;align-items:center;gap:16px}
+h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sub{color:var(--mut);font-size:14px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;backdrop-filter:blur(12px);
+box-shadow:0 24px 54px rgba(0,0,0,.42);transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(232,207,150,.6)}
+.card .ph{position:relative;height:190px;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover img{transform:scale(1.06)}
+.card .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,8,6,.72))}
+.card .b{padding:18px 20px 20px}
+.card h3{font-size:19px;margin-bottom:5px}
+.card p{color:var(--mut);font-size:14px;line-height:1.75;min-height:48px}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.price{font-family:'Amiri',serif;font-size:25px;color:var(--gold2)}
+.price small{font-family:'Tajawal';font-size:12px;color:var(--mut)}
+.add{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;border-radius:13px;padding:12px 24px;
+color:#221806;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 12px 26px rgba(201,164,92,.28);transition:.2s}
+.add:active{transform:scale(.96)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(201,164,92,.14);
+color:var(--gold2);font-size:20px;cursor:pointer;font-family:inherit}
+.qty b{font-size:18px;min-width:20px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:52px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center}
+.step i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 14px;border-radius:50%;font-style:normal;
+font-family:'Amiri',serif;font-size:24px;color:var(--gold2);border:1px solid var(--gold);background:rgba(201,164,92,.1)}
+.step b{display:block;margin-bottom:6px;font-size:16px}.step p{color:var(--mut);font-size:14px;line-height:1.8}
+footer{text-align:center;color:var(--mut);padding:46px 18px 10px;line-height:2;font-size:14px}
+footer .fn{font-family:'Amiri',serif;font-size:26px;color:var(--gold2)}
+.cartbar{position:fixed;bottom:16px;right:16px;left:16px;z-index:6;max-width:640px;margin:auto}
+.cartbar button{width:100%;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:17px;border-radius:18px;
+padding:17px;color:#221806;background:linear-gradient(180deg,var(--gold2),var(--gold));
+box-shadow:0 22px 48px rgba(0,0,0,.55),0 10px 30px rgba(201,164,92,.35);display:flex;justify-content:space-between}
+.drawer{display:none;position:fixed;inset:0;background:rgba(5,4,3,.78);backdrop-filter:blur(6px);z-index:9;overflow:auto}
+.sheet{background:linear-gradient(165deg,#211a13,#14100c);border:1px solid var(--line);max-width:560px;
+margin:4vh auto;padding:30px 28px;border-radius:26px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.sheet h2{margin:0 0 18px;font-size:30px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px dotted rgba(201,164,92,.22);font-size:15px}
+.row .p{color:var(--gold2);white-space:nowrap}
+.total{font-size:17px;font-weight:800;border-bottom:0;margin-top:6px}
+.total .p{font-family:'Amiri',serif;font-size:27px}
+.note{color:var(--mut);font-size:13px;line-height:1.8;margin:10px 0}
+input,textarea{width:100%;padding:14px 16px;margin:6px 0;border-radius:14px;border:1px solid var(--line);
+background:rgba(0,0,0,.35);color:#fff;font-family:inherit;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.15)}
+.send{width:100%;margin-top:14px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:17px;
+border-radius:16px;padding:16px;color:#fff;background:linear-gradient(180deg,#c03428,#8c1d15);
+box-shadow:0 16px 36px rgba(160,35,25,.4)}
+.back{width:100%;margin-top:10px;border:1px solid var(--line);cursor:pointer;font-family:inherit;font-weight:700;
+border-radius:16px;padding:14px;color:var(--ink);background:rgba(255,255,255,.04)}
+.ok{background:rgba(80,180,110,.12);border:1px solid rgba(126,226,160,.5);padding:22px;border-radius:18px;
+text-align:center;line-height:2;margin-top:16px}
+.ok b{color:#b9f2cb;font-size:20px}
+.err{color:#ff9d8a;margin-top:12px;text-align:center}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card .ph{height:210px}.sheet{margin:2vh 12px;padding:24px 20px}}
 </style></head><body>
-<header class="hero"><div class="sign">دارينا<small>DARINA</small></div>
-<p>مطعم ومشاوي تركية — دهان، رأس الخيمة</p>
-<div class="info">يوميًا 12 ظهرًا – 5 فجرًا · 050 512 0777 · توصيل 7 درهم</div></header>
-<main class="wrap" id="menu"></main>
-<footer>مطعم ومشاوي دارينا — اطلب من الموقع وطلبك يوصل المطعم على طول</footer>
-<div class="cartbar"><button class="gold" onclick="openCart()">🛒 سلة الطلب (<span id="cnt">0</span>)</button></div>
+<header class="hero">
+<div class="crest">د</div>
+<div class="sign">دارينا<small>DARINA</small></div>
+<p class="tag">مشاوي تركية على الفحم وشاورما على السيخ — دهان، رأس الخيمة</p>
+<div class="rule"></div>
+<div class="info"><span>يوميًا <b>12 ظهرًا – 5 فجرًا</b></span><span>للحجز والاستفسار <b>050 512 0777</b></span><span>رسوم التوصيل <b>7 درهم</b></span></div>
+</header>
+<nav id="nav"></nav>
+<main class="wrap"><div id="menu"></div>
+<div class="steps">
+<div class="step"><i>١</i><b>اختر أطباقك</b><p>تصفح المنيو بالصور والأسعار وأضف ما يعجبك إلى السلة</p></div>
+<div class="step"><i>٢</i><b>أرسل الطلب</b><p>اكتب اسمك ورقمك وعنوانك، وطلبك يصل المطعم فورًا</p></div>
+<div class="step"><i>٣</i><b>الدفع عند الاستلام</b><p>يجهز المطعم طلبك ويصلك ساخنًا، والدفع عند بابك</p></div>
+</div></main>
+<footer><div class="fn">دارينا</div>مطعم ومشاوي دارينا · دهان، رأس الخيمة<br>يوميًا من 12 ظهرًا حتى 5 فجرًا · 050 512 0777</footer>
+
+<div class="cartbar"><button onclick="openCart()"><span>سلة الطلب</span><span id="cnt">0 صنف</span><span id="ctot"></span></button></div>
 <div class="drawer" id="drawer"><div class="sheet">
 <h2>طلبك من دارينا</h2><div id="lines"></div>
-<div class="row"><b>الإجمالي التقريبي</b><b id="total"></b></div>
-<p id="unpriced" style="color:#ffd76a"></p>
+<div class="row total"><span>الإجمالي شامل التوصيل</span><span class="p" id="total"></span></div>
+<p class="note" id="unpriced"></p>
 <input id="customer" placeholder="الاسم *"><input id="phone" placeholder="رقم التليفون *">
-<input id="address" placeholder="عنوان التوصيل *"><textarea id="note" placeholder="ملاحظات (اختياري)"></textarea>
-<button style="width:100%;font-size:17px" onclick="send()">إرسال الطلب للمطعم</button>
-<button style="width:100%;margin-top:8px;background:#444" onclick="closeCart()">رجوع للمنيو</button>
-<div id="msg" style="margin-top:12px"></div>
+<input id="address" placeholder="عنوان التوصيل *"><textarea id="note" rows="2" placeholder="ملاحظات (اختياري)"></textarea>
+<button class="send" onclick="send()">إرسال الطلب للمطعم</button>
+<button class="back" onclick="closeCart()">رجوع للمنيو</button>
+<div id="msg"></div>
 </div></div>
 <script>
 let MENU=[],FEE=7,cart={};
+const $=id=>document.getElementById(id);
+const SUB={'المشاوي':'على الفحم، بتتبيلة تركية أصلية','الشاورما':'على السيخ طوال اليوم','وجبات':'تكفي وتزيد','إضافات':'تكمل وجبتك','مشروبات':'باردة ومنعشة'};
 fetch('/api/menu').then(r=>r.json()).then(d=>{MENU=d.menu;FEE=d.deliveryFee;render()});
 function render(){const cats=[...new Set(MENU.map(m=>m.cat))];
- document.getElementById('menu').innerHTML=cats.map(c=>`<h2>${c}</h2><div class="grid">`+
- MENU.filter(m=>m.cat===c).map(m=>`<div class="card"><img src="${m.img}" alt="${m.name}"><div class="b">
- <b>${m.name}</b><p style="color:#cbb894">${m.desc}</p>
- <div class="row"><span class="price">${m.price==null?'يُؤكَّد السعر':m.price+' درهم'}</span>
- <button onclick="add(${m.id})">أضف +</button></div></div></div>`).join('')+'</div>').join('');}
-function add(id){cart[id]=(cart[id]||0)+1;upd()}
-function upd(){document.getElementById('cnt').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
-function openCart(){const d=document.getElementById('drawer');d.style.display='block';lines()}
-function closeCart(){document.getElementById('drawer').style.display='none'}
+ $('nav').innerHTML=cats.map(c=>`<a href="#cat-${c}">${c}</a>`).join('');
+ $('menu').innerHTML=cats.map(c=>`<h2 id="cat-${c}">${c}</h2><p class="sub">${SUB[c]||''}</p><div class="grid">`+
+ MENU.filter(m=>m.cat===c).map(m=>`<div class="card"><div class="ph"><img src="${m.img}" alt="${m.name}" loading="lazy"></div>
+ <div class="b"><h3>${m.name}</h3><p>${m.desc}</p>
+ <div class="foot"><span class="price">${m.price==null?'يُؤكَّد السعر':m.price+' <small>درهم</small>'}</span>
+ <span id="ctl-${m.id}">${ctl(m.id)}</span></div></div></div>`).join('')+'</div>').join('');}
+function ctl(id){const q=cart[id]||0;
+ return q?`<span class="qty"><button onclick="add(${id},1)">+</button><b>${q}</b><button onclick="add(${id},-1)">−</button></span>`
+ :`<button class="add" onclick="add(${id},1)">أضف للطلب</button>`;}
+function add(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];
+ const el=$('ctl-'+id);if(el)el.innerHTML=ctl(id);upd();}
+function upd(){const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ let t=0;Object.entries(cart).forEach(([id,q])=>{const m=MENU.find(x=>x.id==id);if(m&&m.price!=null)t+=m.price*q});
+ $('cnt').textContent=n?n+' صنف':'السلة فارغة';$('ctot').textContent=n?t+' درهم':'';}
+function openCart(){if(!Object.keys(cart).length){alert('السلة فارغة — اختر طبقًا من المنيو أولًا');return}
+ $('drawer').style.display='block';lines();}
+function closeCart(){$('drawer').style.display='none'}
 function lines(){let t=FEE,un=false;
- document.getElementById('lines').innerHTML=Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id==id);
+ $('lines').innerHTML=Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id==id);
   if(m.price==null)un=true;else t+=m.price*q;
-  return `<div class="row"><span>${m.name} × ${q}</span><span>${m.price==null?'يُؤكَّد السعر':(m.price*q)+' درهم'}</span></div>`}).join('')
-  +`<div class="row"><span>رسوم التوصيل</span><span>${FEE} درهم</span></div>`;
- document.getElementById('total').textContent=t.toFixed(2)+' درهم';
- document.getElementById('unpriced').textContent=un?'الإجمالي مش شامل الأصناف اللي سعرها يُؤكَّد مع المطعم حسب الحجم والاختيار. الدفع عند الاستلام.':'';}
-async function send(){const msg=document.getElementById('msg');
- const payload={customer:customer.value,phone:phone.value,address:address.value,note:note.value,
+  return `<div class="row"><span>${m.name} <span style="color:var(--mut)">× ${q}</span></span><span class="p">${m.price==null?'يُؤكَّد السعر':(m.price*q)+' درهم'}</span></div>`}).join('')
+  +`<div class="row"><span>رسوم التوصيل</span><span class="p">${FEE} درهم</span></div>`;
+ $('total').textContent=t.toFixed(2)+' درهم';
+ $('unpriced').textContent=un?'الإجمالي لا يشمل الأصناف التي يُؤكَّد سعرها مع المطعم حسب الحجم والاختيار. الدفع عند الاستلام.':'الدفع عند الاستلام.';}
+async function send(){const msg=$('msg');
+ const payload={customer:$('customer').value,phone:$('phone').value,address:$('address').value,note:$('note').value,
   items:Object.entries(cart).map(([id,qty])=>({id:+id,qty}))};
  const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  const d=await r.json();
- if(d.ok){msg.innerHTML=`<div class="ok">✅ وصل طلبك للمطعم<br>رقم الطلب <b>${d.code}</b><br>الإجمالي التقريبي ${d.total} درهم${d.hasUnpriced?' + أصناف يُؤكَّد سعرها':''}<br>الدفع عند الاستلام</div>`;
-  cart={};upd();}else msg.innerHTML='⚠️ '+d.error;}
+ if(d.ok){msg.innerHTML=`<div class="ok">وصل طلبك إلى المطعم<br>رقم الطلب <b>${d.code}</b><br>الإجمالي ${d.total} درهم${d.hasUnpriced?' + أصناف يُؤكَّد سعرها':''}<br>الدفع عند الاستلام — بالهنا والشفا</div>`;
+  cart={};MENU.forEach(m=>{const el=$('ctl-'+m.id);if(el)el.innerHTML=ctl(m.id)});upd();}
+ else msg.innerHTML='<p class="err">'+d.error+'</p>';}
+upd();
 </script></body></html>
