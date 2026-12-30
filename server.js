@@ -46,10 +46,12 @@ const server = http.createServer(async (req,res)=>{
     if(!b.customer || !b.phone || !b.address || !Array.isArray(b.items) || !b.items.length)
       return json(res,400,{ok:false,error:'الاسم والتليفون والعنوان وصنف واحد على الأقل مطلوبين'});
     let total=DELIVERY_FEE, hasUnpriced=0; const items=[];
-    for(const it of b.items){ const m=MENU.find(x=>x.id===it.id); if(!m) continue;
+    for(const it of b.items){ const m=MENU.find(x=>x.id===it.id);
       const qty=Math.max(1,Math.min(50,it.qty|0||1));
-      if(m.price==null) hasUnpriced=1; else total+=m.price*qty;
-      items.push({name:m.name,qty,price:m.price}); }
+      const name=m?m.name:String(it.name||'').slice(0,120); if(!name) continue;
+      const price=m?m.price:(it.price==null?null:Math.max(0,Number(it.price)||0));
+      if(price==null) hasUnpriced=1; else total+=price*qty;
+      items.push({name,qty,price}); }
     if(!items.length) return json(res,400,{ok:false,error:'أصناف غير صالحة'});
     total=Math.round(total*100)/100;
     const info=db.prepare(`INSERT INTO orders(customer,phone,address,note,items,total,has_unpriced) VALUES(?,?,?,?,?,?,?)`)
