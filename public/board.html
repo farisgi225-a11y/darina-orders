@@ -1,112 +1,235 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دارينا — لوحة الطلبات</title>
+<title>دارينا — لوحة إدارة الطلبات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#c9a45c;--gold2:#e8cf96;--ink:#f3ead8;--mut:#a99c84;--line:rgba(201,164,92,.28);--card:rgba(255,248,235,.045)}
+:root{--gold:#c9a45c;--gold2:#e8cf96;--ink:#f6eeda;--mut:#b3a488;--line:rgba(201,164,92,.24);
+--panel:linear-gradient(165deg,rgba(255,248,235,.07),rgba(255,248,235,.025));
+--red:#c03428;--green:#7ee2a0;--amber:#f2c14e;--blue:#7ec3e2}
 body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);min-height:100vh;
-background:radial-gradient(1100px 520px at 85% -10%,rgba(201,164,92,.20),transparent 60%),
-radial-gradient(900px 600px at 0% 110%,rgba(150,30,30,.16),transparent 55%),
-linear-gradient(160deg,#171310,#0d0b09 55%,#120e0a)}
-.wrap{max-width:980px;margin:auto;padding:34px 20px 60px}
-.brand{text-align:center;margin-bottom:30px}
-.crest{width:74px;height:74px;margin:0 auto 14px;border:1px solid var(--gold);border-radius:50%;
-display:grid;place-items:center;font-family:'Amiri',serif;font-size:34px;color:var(--gold2);
-background:radial-gradient(circle at 35% 30%,rgba(232,207,150,.25),rgba(0,0,0,.35));
-box-shadow:0 0 0 6px rgba(201,164,92,.08),0 18px 40px rgba(0,0,0,.5)}
-.brand h1{font-family:'Amiri',serif;font-size:44px;font-weight:700;letter-spacing:.5px;
+background:radial-gradient(1200px 560px at 88% -12%,rgba(201,164,92,.22),transparent 60%),
+radial-gradient(900px 640px at -5% 112%,rgba(160,35,25,.18),transparent 55%),
+linear-gradient(160deg,#191410,#0d0b09 55%,#130f0b)}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit;outline:none}
+/* ===== Login ===== */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lcard{width:min(440px,100%);text-align:center;padding:46px 38px;border:1px solid var(--line);border-radius:28px;
+background:var(--panel);backdrop-filter:blur(16px);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,246,223,.1)}
+.crest{width:88px;height:88px;margin:0 auto 18px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+font-family:'Amiri',serif;font-size:42px;color:var(--gold2);
+background:radial-gradient(circle at 35% 28%,rgba(232,207,150,.35),rgba(0,0,0,.45));
+box-shadow:0 0 0 7px rgba(201,164,92,.09),0 0 44px rgba(201,164,92,.28),0 22px 46px rgba(0,0,0,.55)}
+.lcard h1{font-family:'Amiri',serif;font-size:46px;line-height:1.1;
 background:linear-gradient(180deg,#fff6df,var(--gold2) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand .en{letter-spacing:6px;font-size:11px;color:var(--mut);text-transform:uppercase;margin-top:4px}
-.rule{width:180px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
-.rule:after{content:"◆";position:absolute;top:-8px;right:50%;transform:translateX(50%);color:var(--gold);font-size:10px;background:transparent}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);
-box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,246,223,.08)}
-#login{max-width:420px;margin:8vh auto 0;padding:38px 34px;text-align:center}
-#login h2{font-family:'Amiri',serif;font-size:27px;color:var(--gold2);margin-bottom:8px}
-#login p{color:var(--mut);font-size:14px;margin-bottom:22px;line-height:1.8}
-input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);
-color:#fff;font-family:inherit;font-size:16px;text-align:center;outline:none;transition:.25s}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.15)}
-.btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;border-radius:14px;padding:14px 22px;font-size:15px;transition:.2s}
-.btn:active{transform:scale(.98)}
-.gold{width:100%;margin-top:14px;color:#221806;background:linear-gradient(180deg,var(--gold2),var(--gold));
-box-shadow:0 14px 30px rgba(201,164,92,.28)}
-.gold:hover{filter:brightness(1.07)}
+.en{letter-spacing:7px;font-size:11px;color:var(--mut);text-transform:uppercase;margin:6px 0 4px;text-indent:7px}
+.rule{width:190px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.rule:after{content:"◆";position:absolute;top:-8px;right:50%;transform:translateX(50%);color:var(--gold);font-size:10px}
+.lcard p{color:var(--mut);line-height:1.9;font-size:14.5px;margin-bottom:22px}
+.lcard input{width:100%;padding:16px;border-radius:15px;border:1px solid var(--line);background:rgba(0,0,0,.4);
+color:#fff;font-size:16px;text-align:center;transition:.25s}
+.lcard input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.16)}
+.goldbtn{width:100%;margin-top:14px;border:0;border-radius:15px;padding:16px;font-weight:900;font-size:16px;color:#221806;
+background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 16px 34px rgba(201,164,92,.3);transition:.2s}
+.goldbtn:hover{filter:brightness(1.08)} .goldbtn:active{transform:scale(.98)}
 #err{color:#ff9d8a;font-size:13px;margin-top:12px;min-height:18px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
-.stat{padding:26px 20px;text-align:center}
-.stat b{display:block;font-family:'Amiri',serif;font-size:46px;line-height:1.1;color:var(--gold2)}
-.stat span{color:var(--mut);font-size:13px;letter-spacing:1px}
-.live{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--mut);font-size:13px;margin-bottom:20px}
-.dot{width:9px;height:9px;border-radius:50%;background:#7ee2a0;box-shadow:0 0 12px #7ee2a0;animation:pulse 1.8s infinite}
+/* ===== Layout ===== */
+#app{display:none;grid-template-columns:248px 1fr;min-height:100vh}
+aside{border-inline-end:1px solid var(--line);padding:30px 20px;background:rgba(0,0,0,.28);backdrop-filter:blur(14px);
+position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+aside .crest{width:70px;height:70px;font-size:34px;margin-bottom:12px}
+aside h1{font-family:'Amiri',serif;font-size:34px;text-align:center;line-height:1.1;
+background:linear-gradient(180deg,#fff6df,var(--gold2) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+aside .en{text-align:center;margin-bottom:26px}
+.nav{display:grid;gap:8px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1px solid transparent;
+background:transparent;color:var(--ink);font-size:15.5px;font-weight:700;padding:13px 16px;border-radius:14px;transition:.2s}
+.nav button:hover{background:rgba(201,164,92,.1)}
+.nav button.on{background:linear-gradient(90deg,rgba(201,164,92,.24),rgba(201,164,92,.06));border-color:var(--line);color:var(--gold2)}
+.nav .n{margin-inline-start:auto;background:var(--red);color:#fff;font-size:12px;font-weight:900;
+min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 7px}
+.sidefoot{margin-top:auto;border-top:1px dashed var(--line);padding-top:18px;color:var(--mut);font-size:13px;line-height:2}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.card{padding:24px 26px;margin:16px 0;animation:rise .45s ease both}
+main{padding:30px 30px 60px;min-width:0}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.top h2{font-family:'Amiri',serif;font-size:34px;color:var(--gold2)}
+.top .date{color:var(--mut);font-size:14px}
+.search{margin-inline-start:auto;display:flex;gap:10px;flex-wrap:wrap}
+.search input{width:240px;padding:12px 16px;border-radius:13px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:14.5px}
+.search input:focus{border-color:var(--gold)}
+.iconbtn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:13px;
+padding:12px 16px;font-weight:800;font-size:14px}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--panel);backdrop-filter:blur(12px);
+box-shadow:0 22px 48px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.kpi.red:before{background:linear-gradient(180deg,#e0655a,var(--red))}
+.kpi.green:before{background:linear-gradient(180deg,#b9f2cb,#3f9e63)}
+.kpi.blue:before{background:linear-gradient(180deg,#bfe6f7,#3d7ea6)}
+.kpi span{color:var(--mut);font-size:13.5px;font-weight:700;letter-spacing:.4px}
+.kpi b{display:block;font-family:'Amiri',serif;font-size:42px;line-height:1.25;color:#fff3da}
+.kpi small{color:var(--mut);font-size:12.5px}
+.panels{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:26px}
+.panel{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--panel);backdrop-filter:blur(12px)}
+.panel h3{font-size:16px;color:var(--gold2);margin-bottom:18px;display:flex;justify-content:space-between}
+.panel h3 small{color:var(--mut);font-weight:500}
+.bars{display:flex;align-items:flex-end;gap:6px;height:118px;border-bottom:1px solid var(--line);padding-bottom:0}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;justify-content:flex-end;height:100%}
+.bar i{display:block;width:100%;max-width:34px;border-radius:7px 7px 0 0;min-height:3px;
+background:linear-gradient(180deg,var(--gold2),rgba(201,164,92,.35));transition:.5s}
+.bar.hot i{background:linear-gradient(180deg,#ff9d8a,var(--red))}
+.bar span{font-size:10.5px;color:var(--mut)}
+.topitem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dotted rgba(201,164,92,.2);font-size:14.5px}
+.topitem:last-child{border-bottom:0}
+.rank{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;
+border:1px solid var(--gold);color:var(--gold2);background:rgba(201,164,92,.12)}
+.topitem .q{margin-inline-start:auto;color:var(--gold2);font-weight:900}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font-weight:800;
+font-size:14px;padding:10px 20px;border-radius:999px;transition:.2s}
+.filters button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#221806;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--panel);backdrop-filter:blur(12px);
+box-shadow:0 24px 54px rgba(0,0,0,.42);animation:rise .45s ease both;position:relative;overflow:hidden}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-.card.new{border-color:rgba(232,207,150,.75);box-shadow:0 0 0 1px rgba(232,207,150,.35),0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(201,164,92,.18)}
-.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
-.code{font-family:'Amiri',serif;font-size:26px;color:var(--gold2)}
-.pill{font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);background:rgba(201,164,92,.12)}
-.pill.new{background:linear-gradient(180deg,#b3261e,#7d1712);border-color:#e0655a;color:#ffe9e4}
-.pill.done{background:rgba(126,226,160,.14);border-color:rgba(126,226,160,.5);color:#b9f2cb}
-.time{margin-inline-start:auto;color:var(--mut);font-size:13px}
-.who{line-height:2;color:#e9dfca;font-size:15px}
-.who b{color:#fff}
-ul{list-style:none;margin:14px 0}
-li{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px dotted rgba(201,164,92,.18);font-size:15px}
-li .p{color:var(--gold2);white-space:nowrap}
-.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:16px}
-.total b{font-family:'Amiri',serif;font-size:28px;color:var(--gold2)}
-.note{color:var(--mut);font-size:13px}
-.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.accept{flex:1;color:#221806;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 12px 26px rgba(201,164,92,.25)}
-.ghost{flex:1;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.empty{text-align:center;color:var(--mut);padding:54px 20px;font-family:'Amiri',serif;font-size:22px}
-@media(max-width:560px){.brand h1{font-size:34px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat b{font-size:34px}.card{padding:20px}}
-</style></head><body><div class="wrap">
-<div class="brand"><div class="crest">د</div><h1>دارينا</h1><div class="en">Darina · Order Board</div><div class="rule"></div></div>
+.card.new{border-color:rgba(232,207,150,.8);box-shadow:0 0 0 1px rgba(232,207,150,.4),0 24px 60px rgba(0,0,0,.5),0 0 50px rgba(201,164,92,.2)}
+.card.new:before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold2),var(--red))}
+.head{display:flex;align-items:center;gap:11px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
+.code{font-family:'Amiri',serif;font-size:27px;color:var(--gold2)}
+.pill{font-size:12px;font-weight:900;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);background:rgba(201,164,92,.12)}
+.pill.new{background:linear-gradient(180deg,#c03428,#7d1712);border-color:#e0655a;color:#ffe9e4;animation:pulse 1.6s infinite}
+.pill.preparing{color:var(--amber);border-color:rgba(242,193,78,.55);background:rgba(242,193,78,.1)}
+.pill.onway{color:var(--blue);border-color:rgba(126,195,226,.55);background:rgba(126,195,226,.1)}
+.pill.delivered{color:#b9f2cb;border-color:rgba(126,226,160,.5);background:rgba(126,226,160,.1)}
+.pill.rejected{color:#ff9d8a;border-color:rgba(255,120,100,.45);background:rgba(255,120,100,.08)}
+.ago{margin-inline-start:auto;color:var(--mut);font-size:12.5px;text-align:left;line-height:1.6}
+.who{line-height:2.05;font-size:15px;color:#eadfc6}
+.who b{color:#fff;font-size:16.5px}
+.who .note{color:var(--amber)}
+ul{list-style:none;margin:13px 0 4px}
+li{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px dotted rgba(201,164,92,.2);font-size:15px}
+li .p{color:var(--gold2);white-space:nowrap;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:15.5px}
+.total b{font-family:'Amiri',serif;font-size:29px;color:var(--gold2)}
+.mut{color:var(--mut);font-size:12.5px}
+.actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.act{flex:1;border:0;border-radius:14px;padding:14px 12px;font-weight:900;font-size:15px;transition:.2s;min-width:118px}
+.act:active{transform:scale(.97)}
+.accept{color:#221806;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 13px 28px rgba(201,164,92,.28)}
+.reject{color:#ffb3a6;background:rgba(192,52,40,.14);border:1px solid rgba(224,101,90,.5)}
+.tools{display:flex;gap:9px;margin-top:10px}
+.tools a,.tools button{flex:1;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:12px;
+padding:10px 6px;font-size:13.5px;font-weight:800;color:var(--ink);background:rgba(255,255,255,.035)}
+.tools a:hover,.tools button:hover{border-color:var(--gold);color:var(--gold2)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:64px 20px;border:1px dashed var(--line);
+border-radius:22px;font-family:'Amiri',serif;font-size:24px}
+@media(max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;padding:22px}
+.nav{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.sidefoot{display:none}
+.panels{grid-template-columns:1fr}main{padding:22px 16px 50px}.search{margin-inline-start:0}.search input{width:100%}}
+@media print{body{background:#fff;color:#000}aside,.top,.kpis,.panels,.filters,.actions,.tools{display:none!important}
+#app{display:block}.card{box-shadow:none;border:1px solid #999;background:#fff;color:#000;break-inside:avoid}
+.code,.total b,li .p{color:#000}}
+</style></head><body>
 
-<div id="login" class="panel"><h2>لوحة طلبات المطعم</h2>
-<p>صفحة خاصة بالمطعم فقط.<br>أدخل كلمة السر لمتابعة الطلبات الواردة.</p>
+<div id="login"><div class="lcard">
+<div class="crest">د</div><h1>دارينا</h1><div class="en">Darina · Order Board</div><div class="rule"></div>
+<p>لوحة إدارة طلبات المطعم<br>صفحة خاصة بفريق دارينا فقط — أدخل كلمة السر للمتابعة</p>
 <input type="password" id="pw" placeholder="كلمة السر" onkeydown="if(event.key==='Enter')login()">
-<button class="btn gold" onclick="login()">دخول اللوحة</button><p id="err"></p></div>
+<button class="goldbtn" onclick="login()">دخول اللوحة</button><p id="err"></p>
+</div></div>
 
-<div id="board" style="display:none">
-<div class="live"><span class="dot"></span> اللوحة متصلة — الطلبات الجديدة تظهر هنا فورًا مع تنبيه صوتي</div>
-<div class="stats">
-<div class="stat panel"><b id="sc">0</b><span>طلبات اليوم</span></div>
-<div class="stat panel"><b id="ss">0</b><span>مبيعات اليوم · درهم</span></div></div>
-<div id="orders"></div></div></div>
+<div id="app">
+<aside>
+<div class="crest">د</div><h1>دارينا</h1><div class="en">Darina Restaurant</div>
+<div class="nav" id="nav"></div>
+<div class="sidefoot"><span class="dot"></span> اللوحة متصلة بالموقع<br>الطلبات الجديدة تظهر فورًا مع تنبيه صوتي<br>دهان · رأس الخيمة</div>
+</aside>
+<main>
+<div class="top"><div><h2>طلبات اليوم</h2><div class="date" id="date"></div></div>
+<div class="search"><input id="q" placeholder="ابحث برقم الطلب أو اسم العميل أو التليفون" oninput="draw()">
+<button class="iconbtn" id="soundBtn" onclick="toggleSound()">الصوت: يعمل</button>
+<button class="iconbtn" onclick="window.print()">طباعة</button></div></div>
+
+<div class="kpis">
+<div class="kpi red"><span>طلبات جديدة بانتظار القبول</span><b id="kNew">0</b><small>تحتاج ردًا الآن</small></div>
+<div class="kpi"><span>طلبات اليوم</span><b id="kCount">0</b><small id="kAvg">متوسط الطلب —</small></div>
+<div class="kpi green"><span>مبيعات اليوم</span><b id="kSales">0</b><small>درهم · شامل التوصيل</small></div>
+<div class="kpi blue"><span>قيد التحضير والتوصيل</span><b id="kActive">0</b><small id="kDone">تم توصيل 0 طلب</small></div>
+</div>
+
+<div class="panels">
+<div class="panel"><h3>حركة الطلبات خلال اليوم <small>حسب الساعة</small></h3><div class="bars" id="bars"></div></div>
+<div class="panel"><h3>الأصناف الأكثر طلبًا <small>اليوم</small></h3><div id="top"></div></div>
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="grid" id="orders"></div>
+</main></div>
+
 <script>
-let token=sessionStorage.getItem('darinaToken')||'',known=new Set(),first=true;
+let token=sessionStorage.getItem('darinaToken')||'',known=new Set(),first=true,ALL=[],filter='all',sound=true;
 const ST={new:'جديد',preparing:'قيد التحضير',onway:'في الطريق',delivered:'تم التوصيل',rejected:'مرفوض'};
 const $=id=>document.getElementById(id);
+$('date').textContent=new Date().toLocaleDateString('ar-AE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 async function login(){const r=await fetch('/api/board/login',{method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({password:$('pw').value})});const d=await r.json();
  if(d.ok){token=d.token;sessionStorage.setItem('darinaToken',token);show()}else $('err').textContent=d.error;}
-function show(){$('login').style.display='none';$('board').style.display='block';load();setInterval(load,5000)}
-function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();
- [880,1174].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);
- o.frequency.value=f;g.gain.value=.14;o.start(a.currentTime+i*.22);o.stop(a.currentTime+i*.22+.35)})}catch(e){}}
+function show(){$('login').style.display='none';$('app').style.display='grid';load();setInterval(load,5000)}
+function toggleSound(){sound=!sound;$('soundBtn').textContent='الصوت: '+(sound?'يعمل':'صامت')}
+function beep(){if(!sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)();
+ [880,1174,1568].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);
+ o.frequency.value=f;g.gain.value=.14;o.start(a.currentTime+i*.2);o.stop(a.currentTime+i*.2+.34)})}catch(e){}}
 async function load(){const r=await fetch('/api/board/orders',{headers:{Authorization:'Bearer '+token}});
  if(r.status===401){sessionStorage.removeItem('darinaToken');location.reload();return}
- const d=await r.json();$('sc').textContent=d.stats.count;$('ss').textContent=d.stats.sales;
- const fresh=d.orders.filter(o=>o.status==='new'&&!known.has(o.id));
+ const d=await r.json();ALL=d.orders;
+ const fresh=ALL.filter(o=>o.status==='new'&&!known.has(o.id));
  if(!first&&fresh.length)beep(); first=false;
- d.orders.forEach(o=>known.add(o.id));
- $('orders').innerHTML=d.orders.map(o=>`<div class="card panel ${o.status==='new'?'new':''}">
- <div class="head"><span class="code">طلب ${o.code}</span>
- <span class="pill ${o.status==='new'?'new':o.status==='delivered'?'done':''}">${ST[o.status]}</span>
- <span class="time">${o.created_at}</span></div>
- <div class="who"><b>${o.customer}</b> · ${o.phone}<br>${o.address}${o.note?'<br><span class="note">ملاحظة: '+o.note+'</span>':''}</div>
- <ul>${o.items.map(i=>`<li><span>${i.name} <span class="note">× ${i.qty}</span></span><span class="p">${i.price==null?'يُؤكَّد السعر':(i.price*i.qty)+' درهم'}</span></li>`).join('')}</ul>
- <div class="total"><span>الإجمالي شامل التوصيل${o.has_unpriced?'<br><span class="note">+ أصناف يُؤكَّد سعرها مع العميل</span>':''}</span><b>${o.total} درهم</b></div>
+ ALL.forEach(o=>known.add(o.id));draw(d.stats);}
+function ago(ts){const s=Math.max(0,(Date.now()-new Date(ts.replace(' ','T')))/1000);
+ if(s<60)return 'الآن';if(s<3600)return 'منذ '+Math.floor(s/60)+' دقيقة';
+ if(s<86400)return 'منذ '+Math.floor(s/3600)+' ساعة';return ts.slice(0,16);}
+function draw(stats){const today=ALL.filter(o=>o.status!=='rejected');
+ const nNew=ALL.filter(o=>o.status==='new').length;
+ const active=ALL.filter(o=>['preparing','onway'].includes(o.status)).length;
+ const done=ALL.filter(o=>o.status==='delivered').length;
+ $('kNew').textContent=nNew;
+ $('kCount').textContent=stats?stats.count:today.length;
+ $('kSales').textContent=stats?stats.sales:0;
+ $('kAvg').textContent=stats&&stats.count?'متوسط الطلب '+Math.round(stats.sales/stats.count)+' درهم':'متوسط الطلب —';
+ $('kActive').textContent=active;$('kDone').textContent='تم توصيل '+done+' طلب';
+ const tabs=[['all','كل الطلبات'],['new','جديدة'],['preparing','قيد التحضير'],['onway','في الطريق'],['delivered','تم التوصيل'],['rejected','مرفوضة']];
+ $('nav').innerHTML=tabs.map(([k,t])=>`<button class="${filter===k?'on':''}" onclick="setFilter('${k}')">${t}${k==='new'&&nNew?`<span class="n">${nNew}</span>`:''}</button>`).join('');
+ $('filters').innerHTML=tabs.map(([k,t])=>`<button class="${filter===k?'on':''}" onclick="setFilter('${k}')">${t}</button>`).join('');
+ const hours=Array(24).fill(0);
+ ALL.forEach(o=>{const h=new Date(o.created_at.replace(' ','T')).getHours();if(!isNaN(h))hours[h]++});
+ const mx=Math.max(1,...hours);
+ $('bars').innerHTML=hours.map((v,h)=>`<div class="bar ${v===mx&&v?'hot':''}" title="${h}:00 — ${v} طلب"><i style="height:${Math.max(3,v/mx*88)}px"></i><span>${h}</span></div>`).join('');
+ const cnt={};ALL.filter(o=>o.status!=='rejected').forEach(o=>o.items.forEach(i=>cnt[i.name]=(cnt[i.name]||0)+i.qty));
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ $('top').innerHTML=top.length?top.map(([n,q],i)=>`<div class="topitem"><span class="rank">${i+1}</span>${n}<span class="q">× ${q}</span></div>`).join('')
+  :'<p class="mut">لا توجد أصناف مطلوبة بعد اليوم</p>';
+ const q=($('q').value||'').trim();
+ const list=ALL.filter(o=>(filter==='all'||o.status===filter)&&(!q||(o.code+o.customer+o.phone).includes(q)));
+ $('orders').innerHTML=list.map(o=>`<div class="card ${o.status==='new'?'new':''}">
+ <div class="head"><span class="code">طلب ${o.code}</span><span class="pill ${o.status}">${ST[o.status]}</span>
+ <span class="ago">${ago(o.created_at)}<br>${o.created_at.slice(11,16)}</span></div>
+ <div class="who"><b>${o.customer}</b> · ${o.phone}<br>${o.address}${o.note?'<br><span class="note">ملاحظة العميل: '+o.note+'</span>':''}</div>
+ <ul>${o.items.map(i=>`<li><span>${i.name} <span class="mut">× ${i.qty}</span></span><span class="p">${i.price==null?'يُؤكَّد السعر':(i.price*i.qty)+' درهم'}</span></li>`).join('')}</ul>
+ <div class="total"><span>الإجمالي شامل التوصيل${o.has_unpriced?'<br><span class="mut">+ أصناف يُؤكَّد سعرها مع العميل</span>':''}</span><b>${o.total} درهم</b></div>
  <div class="actions">
- ${o.status==='new'?`<button class="btn accept" onclick="set(${o.id},'preparing')">قبول الطلب</button><button class="btn ghost" onclick="set(${o.id},'rejected')">رفض</button>`:''}
- ${o.status==='preparing'?`<button class="btn accept" onclick="set(${o.id},'onway')">خرج للتوصيل</button>`:''}
- ${o.status==='onway'?`<button class="btn accept" onclick="set(${o.id},'delivered')">تم التوصيل</button>`:''}
- </div></div>`).join('')||'<div class="empty panel">لا توجد طلبات بعد — أول طلب سيظهر هنا</div>';}
+ ${o.status==='new'?`<button class="act accept" onclick="set(${o.id},'preparing')">قبول وبدء التحضير</button><button class="act reject" onclick="set(${o.id},'rejected')">رفض</button>`:''}
+ ${o.status==='preparing'?`<button class="act accept" onclick="set(${o.id},'onway')">خرج للتوصيل</button>`:''}
+ ${o.status==='onway'?`<button class="act accept" onclick="set(${o.id},'delivered')">تم التوصيل</button>`:''}
+ </div>
+ <div class="tools"><a href="tel:${o.phone}">اتصال بالعميل</a>
+ <a target="_blank" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'971')}?text=${encodeURIComponent('أهلًا '+o.customer+'، معك مطعم دارينا بخصوص طلبك '+o.code)}">واتساب</a>
+ <button onclick="window.print()">طباعة الإيصال</button></div>
+ </div>`).join('')||'<div class="empty">لا توجد طلبات هنا — الطلبات الجديدة ستظهر فور وصولها</div>';}
+function setFilter(k){filter=k;draw()}
 async function set(id,status){await fetch('/api/board/status',{method:'POST',
  headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({id,status})});load();}
 if(token)show();
