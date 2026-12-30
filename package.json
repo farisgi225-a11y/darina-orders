@@ -1,1 +1,12 @@
-{"description":"Darina restaurant ordering site + order board, one shared SQLite database","engines":{"node":">=22"},"main":"server.js","name":"darina-cloud","scripts":{"start":"node server.js"},"version":"1.0.0"}
+{
+  "description": "Darina restaurant ordering site + order board, one shared SQLite database",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "main": "server.js",
+  "name": "darina-cloud",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "1.0.0"
+}
